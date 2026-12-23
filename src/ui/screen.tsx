@@ -5,7 +5,14 @@ import { useTheme } from './theme';
 
 /** Standard page: scrolls, and keeps a readable width on wide windows. */
 export function Screen({ children }: { children: ReactNode }) {
-  return <ScrollView contentContainerStyle={styles.screen}>{children}</ScrollView>;
+  return (
+    <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.screen}>
+      {children}
+    </ScrollView>
+  );
 }
 
 export function Heading({ children }: { children: ReactNode }) {

@@ -6,7 +6,7 @@ import { requestPersistence } from '@/storage';
 import { useTheme } from '@/ui/theme';
 
 /** Opening /data or another inner page directly still gives a way back to the tabs. */
-export const unstable_settings = { initialRouteName: '(tabs)' };
+export const unstable_settings = { anchor: '(tabs)' };
 
 export default function RootLayout() {
   const theme = useTheme();
