@@ -40,6 +40,12 @@ export function rulesetForDate(data: SavedData, date: DateString): StoredRuleset
   return started.reduce((latest, r) => (r.startsOn >= latest.startsOn ? r : latest));
 }
 
+/** The criteria for logging a day. A day keeps the criteria it was first logged with. */
+export function rulesetForLogging(data: SavedData, date: DateString): StoredRuleset | undefined {
+  const usedId = data.days[date]?.rulesetId;
+  return data.rulesets.find((r) => r.id === usedId) ?? rulesetForDate(data, date);
+}
+
 /**
  * All saved data is one JSON document, so every write either fully happens or
  * doesn't. Each change re-reads it first, which keeps two open tabs in step.
@@ -116,10 +122,7 @@ export function createStore(kv: KeyValue, lock: Lock, now: () => Date) {
         if (date !== today && date !== addDays(today, -1)) {
           throw new StorageError('invalid', 'Only today and yesterday can be filled in.');
         }
-        // A day keeps the criteria it was first logged with.
-        const existingId = data.days[date]?.rulesetId;
-        const ruleset =
-          data.rulesets.find((r) => r.id === existingId) ?? rulesetForDate(data, date);
+        const ruleset = rulesetForLogging(data, date);
         if (ruleset === undefined) {
           throw new StorageError('invalid', 'Set up your criteria before logging a day.');
         }

@@ -23,5 +23,5 @@ export async function requestPersistence(): Promise<void> {
 
 export { parseSavedData, StorageError } from './format';
 export type { DayEntry, SavedData, StoredRuleset } from './format';
-export { rulesetForDate } from './store';
+export { rulesetForDate, rulesetForLogging } from './store';
 export { pickTextFile, saveTextFile } from './files';

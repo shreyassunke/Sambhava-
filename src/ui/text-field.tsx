@@ -9,13 +9,15 @@ interface Props extends Pick<
   label: string;
   value: string;
   onChange: (value: string) => void;
+  /** Leave out the visible label where the page already shows it. */
+  hideLabel?: boolean;
 }
 
-export function TextField({ label, value, onChange, ...input }: Props) {
+export function TextField({ label, value, onChange, hideLabel = false, ...input }: Props) {
   const theme = useTheme();
   return (
     <View style={styles.field}>
-      <Text style={[styles.label, { color: theme.textMuted }]}>{label}</Text>
+      {!hideLabel && <Text style={[styles.label, { color: theme.textMuted }]}>{label}</Text>}
       <TextInput
         {...input}
         aria-label={label}

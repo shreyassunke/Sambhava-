@@ -16,7 +16,7 @@ npm run web
 | Command | What it does |
 |---|---|
 | `npm start` | Development server, for a browser or Expo Go |
-| `npm test` | Scoring, storage and criteria tests |
+| `npm test` | Scoring, storage, criteria and check-in tests |
 | `npm run typecheck` | Type check |
 | `npm run build:web` | Web export to `dist/` |
 
